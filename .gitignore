@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+.env*.local
+.env
+.env.*
+!.env.example
+.DS_Store
+test-results
+playwright-report
+.swc
+qa-artifacts

@@ -1,0 +1,399 @@
+/*
+ * Tailwind v4 entry (via @tailwindcss/postcss). Fonts are self-hosted with @fontsource and imported in layout.tsx.
+ */
+@import "tailwindcss" source(none);
+@source "../";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Beacon design system — deep navy night + violet lighthouse glow. */
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans Variable", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-navy-foreground: var(--navy-foreground);
+  --color-navy-muted: var(--navy-muted);
+  --color-navy-border: var(--navy-border);
+  --color-high: var(--high);
+  --color-high-soft: var(--high-soft);
+  --color-medium: var(--medium);
+  --color-medium-soft: var(--medium-soft);
+  --color-critical: var(--critical);
+  --color-critical-soft: var(--critical-soft);
+  --color-notify: var(--notify);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-low: var(--low);
+  --color-low-soft: var(--low-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-btn-soft: var(--btn-soft);
+  --color-btn-soft-border: var(--btn-soft-border);
+  --color-btn-soft-foreground: var(--btn-soft-foreground);
+  --color-progress: var(--progress);
+  --color-tone-violet: var(--tone-violet);
+  --color-tone-violet-soft: var(--tone-violet-soft);
+  --color-tone-green: var(--tone-green);
+  --color-tone-green-soft: var(--tone-green-soft);
+  --color-tone-amber: var(--tone-amber);
+  --color-tone-amber-soft: var(--tone-amber-soft);
+  --color-tone-pink: var(--tone-pink);
+  --color-tone-pink-soft: var(--tone-pink-soft);
+  --color-tone-blue: var(--tone-blue);
+  --color-tone-blue-soft: var(--tone-blue-soft);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.875rem;
+  --background: oklch(0.965 0.014 292);
+  --foreground: oklch(0.17 0.075 280);
+  --card: oklch(0.995 0.004 292);
+  --card-foreground: oklch(0.17 0.075 280);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.17 0.075 280);
+  --primary: oklch(0.52 0.23 285);
+  --primary-foreground: oklch(0.99 0.005 292);
+  --primary-soft: oklch(0.94 0.035 292);
+  --primary-glow: oklch(0.72 0.16 292);
+  --shadow-menu: 0 18px 40px -16px color-mix(in oklab, var(--navy) 35%, transparent), 0 2px 6px -2px color-mix(in oklab, var(--navy) 12%, transparent);
+  /* Illustration palette (inline SVG artwork) */
+  --illus-screen: oklch(0.47 0.144 285);
+  --illus-screen-deep: oklch(0.34 0.15 279);
+  --illus-bezel: oklch(0.3 0.1 281);
+  --illus-rim: oklch(0.86 0.06 292);
+  --illus-rim-dark: oklch(0.7 0.1 290);
+  --illus-metal-light: oklch(0.99 0.006 292);
+  --illus-metal: oklch(0.91 0.03 292);
+  --illus-metal-dark: oklch(0.74 0.09 290);
+  --illus-key: oklch(0.33 0.14 280);
+  --illus-check: oklch(0.81 0.19 135);
+  --illus-line: oklch(0.76 0.085 288);
+  --illus-book: oklch(0.6 0.24 292);
+  --illus-book-dark: oklch(0.45 0.25 285);
+  --illus-page: oklch(0.995 0.004 292);
+  --illus-page-shade: oklch(0.9 0.03 292);
+  --illus-leaf: oklch(0.77 0.17 133);
+  --illus-leaf-dark: oklch(0.62 0.16 137);
+  --illus-stem: oklch(0.52 0.11 135);
+  --illus-pot: oklch(0.99 0.008 292);
+  --illus-pot-mid: oklch(0.86 0.064 290);
+  --illus-pot-shade: oklch(0.73 0.125 288);
+  --illus-shadow: oklch(0.5 0.2 288);
+  --hero-wave-back: oklch(0.9 0.05 297 / 70%);
+  --hero-wave-front: oklch(0.86 0.074 297 / 55%);
+  /* Task-screen buttons (sampled from the reference design) */
+  --btn-soft: oklch(0.953 0.023 294);
+  --btn-soft-border: oklch(0.8 0.11 297);
+  --btn-soft-foreground: oklch(0.44 0.27 272);
+  --progress: oklch(0.475 0.254 286);
+  --secondary: oklch(0.94 0.025 292);
+  --secondary-foreground: oklch(0.2 0.08 280);
+  --muted: oklch(0.95 0.015 292);
+  --muted-foreground: oklch(0.42 0.04 280);
+  --accent: oklch(0.93 0.035 292);
+  --accent-foreground: oklch(0.2 0.08 280);
+  --destructive: oklch(0.6 0.22 15);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.91 0.02 292);
+  --input: oklch(0.91 0.02 292);
+  --ring: oklch(0.62 0.18 287);
+
+  --navy: oklch(0.17 0.08 280);
+  --navy-deep: oklch(0.13 0.07 280);
+  --navy-foreground: oklch(0.97 0.01 292);
+  --navy-muted: oklch(0.78 0.04 285);
+  --navy-border: oklch(0.42 0.08 285 / 55%);
+
+  --high: oklch(0.52 0.2 0);
+  --high-soft: oklch(0.94 0.04 0);
+  --medium: oklch(0.55 0.14 60);
+  --medium-soft: oklch(0.95 0.05 80);
+  --critical: oklch(0.55 0.22 15);
+  --critical-soft: oklch(0.94 0.04 10);
+  --notify: oklch(0.63 0.24 22);
+  --info: oklch(0.52 0.2 268);
+  --info-soft: oklch(0.94 0.035 268);
+  --low: oklch(0.45 0.05 280);
+  --low-soft: oklch(0.94 0.012 285);
+  --success: oklch(0.52 0.14 155);
+  --success-soft: oklch(0.94 0.05 155);
+  --gradient-tasks-hero: linear-gradient(100deg, oklch(0.958 0.02 292), oklch(0.935 0.04 296));
+  --gradient-tasks-hero-fade: linear-gradient(90deg, oklch(0.965 0.02 292 / 92%) 0%, oklch(0.965 0.02 292 / 62%) 38%, transparent 72%);
+  --gradient-primary-btn: linear-gradient(180deg, oklch(0.623 0.206 297.5), oklch(0.485 0.208 292.4) 50%, oklch(0.373 0.193 287.4));
+  --gradient-continue-btn: linear-gradient(180deg, oklch(0.521 0.186 298), oklch(0.437 0.178 294.6) 40%, oklch(0.31 0.154 287.7));
+  --gradient-deep-btn: linear-gradient(180deg, oklch(0.418 0.178 293.9), oklch(0.292 0.144 286.4) 45%, oklch(0.25 0.128 283.2));
+  --gradient-modal-wave: radial-gradient(40% 140% at 85% 100%, oklch(0.85 0.09 295 / 65%), transparent 70%);
+
+  --gradient-search-header: radial-gradient(70% 140% at 85% 0%, oklch(0.45 0.2 290 / 70%), transparent 60%), linear-gradient(120deg, oklch(0.13 0.07 280), oklch(0.22 0.12 283));
+  --gradient-search-glow: radial-gradient(closest-side, oklch(0.88 0.07 292 / 70%), transparent);
+
+  --gradient-bar: linear-gradient(180deg, oklch(0.74 0.14 292), oklch(0.82 0.08 295));
+  --gradient-bar-peak: linear-gradient(180deg, oklch(0.5 0.23 285), oklch(0.66 0.19 290));
+  --gradient-card-wave: radial-gradient(120% 80% at 80% 120%, oklch(0.86 0.08 295 / 70%), transparent 60%);
+  --gradient-insight: linear-gradient(160deg, oklch(0.95 0.035 292), oklch(0.91 0.05 295));
+  --gradient-hero-fade: linear-gradient(90deg, oklch(0.16 0.09 280 / 85%) 0%, oklch(0.16 0.09 280 / 40%) 45%, transparent 70%);
+  --shadow-card: 0 1px 2px oklch(0.3 0.08 285 / 6%), 0 10px 30px -12px oklch(0.4 0.15 285 / 18%);
+  --shadow-pill: 0 6px 18px -6px oklch(0.5 0.2 285 / 35%);
+
+  --chart-1: oklch(0.52 0.23 285);
+  --chart-2: oklch(0.72 0.16 292);
+  --chart-3: oklch(0.82 0.08 295);
+  --chart-4: oklch(0.6 0.2 15);
+  --chart-5: oklch(0.75 0.14 70);
+  --sidebar: oklch(0.17 0.08 280);
+  --sidebar-foreground: oklch(0.97 0.01 292);
+  --sidebar-primary: oklch(0.97 0.02 292);
+  --sidebar-primary-foreground: oklch(0.17 0.08 280);
+  --sidebar-accent: oklch(0.26 0.09 282);
+  --sidebar-accent-foreground: oklch(0.97 0.01 292);
+  --sidebar-border: oklch(0.42 0.08 285 / 55%);
+  --sidebar-ring: oklch(0.62 0.18 287);
+  /* Active side-menu pill: near-white fading into lavender, with a soft violet glow */
+  --gradient-sidebar-active: linear-gradient(90deg, oklch(0.99 0.004 292) 0%, oklch(0.95 0.025 294) 45%, oklch(0.82 0.1 297) 100%);
+  --gradient-sidebar-active-rtl: linear-gradient(270deg, oklch(0.99 0.004 292) 0%, oklch(0.95 0.025 294) 45%, oklch(0.82 0.1 297) 100%);
+  --shadow-sidebar-active: 0 6px 22px -6px oklch(0.72 0.16 292 / 60%), inset 0 0 0 1px oklch(1 0 0 / 75%);
+  /* Note category colours (icon tiles and chips) */
+  --tone-violet: oklch(0.5 0.22 288);
+  --tone-violet-soft: oklch(0.92 0.045 292);
+  --tone-green: oklch(0.55 0.16 145);
+  --tone-green-soft: oklch(0.94 0.06 150);
+  --tone-amber: oklch(0.58 0.13 70);
+  --tone-amber-soft: oklch(0.95 0.06 88);
+  --tone-pink: oklch(0.58 0.21 10);
+  --tone-pink-soft: oklch(0.94 0.04 10);
+  --tone-blue: oklch(0.52 0.19 262);
+  --tone-blue-soft: oklch(0.93 0.04 262);
+  --gradient-paths-hero: linear-gradient(100deg, oklch(0.975 0.012 292), oklch(0.912 0.045 290) 55%);
+  --gradient-paths-hero-rtl: linear-gradient(260deg, oklch(0.975 0.012 292), oklch(0.912 0.045 290) 55%);
+  --gradient-notes-hero: linear-gradient(100deg, oklch(0.975 0.012 292), oklch(0.94 0.035 294) 60%, oklch(0.91 0.055 295));
+  --sidebar-scroll-thumb: oklch(1 0 0 / 28%);
+  --sidebar-scroll-thumb-hover: oklch(1 0 0 / 55%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    font-family: var(--font-sans);
+  }
+
+  /* Arabic: Plex Arabic first so Latin digits/brand stay consistent; no letter-spacing (breaks joined script). */
+  html[lang="ar"] {
+    font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  }
+  html[lang="ar"] * {
+    letter-spacing: 0 !important;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+@utility shadow-menu {
+  box-shadow: var(--shadow-menu);
+}
+
+@utility shadow-pill {
+  box-shadow: var(--shadow-pill);
+}
+
+@utility bg-bar {
+  background-image: var(--gradient-bar);
+}
+
+@utility bg-bar-peak {
+  background-image: var(--gradient-bar-peak);
+}
+
+@utility bg-card-wave {
+  background-image: var(--gradient-card-wave);
+}
+
+@utility bg-insight {
+  background-image: var(--gradient-insight);
+}
+
+@utility bg-tasks-hero {
+  background-image: var(--gradient-tasks-hero);
+}
+
+@utility bg-tasks-hero-fade {
+  background-image: var(--gradient-tasks-hero-fade);
+}
+
+@utility bg-sidebar-active {
+  background-image: var(--gradient-sidebar-active);
+  box-shadow: var(--shadow-sidebar-active);
+  [dir="rtl"] & {
+    background-image: var(--gradient-sidebar-active-rtl);
+  }
+}
+
+@utility bg-paths-hero {
+  background-image: var(--gradient-paths-hero);
+  &:where([dir="rtl"] *) {
+    background-image: var(--gradient-paths-hero-rtl);
+  }
+}
+
+@utility bg-notes-hero {
+  background-image: var(--gradient-notes-hero);
+}
+
+@utility bg-primary-btn {
+  background-image: var(--gradient-primary-btn);
+}
+
+@utility bg-continue-btn {
+  background-image: var(--gradient-continue-btn);
+}
+
+@utility bg-deep-btn {
+  background-image: var(--gradient-deep-btn);
+}
+
+@utility bg-modal-wave {
+  background-image: var(--gradient-modal-wave);
+}
+
+/* Thin, white, overlay-style scrollbar that blends into the navy sidebar. */
+@utility scrollbar-sidebar {
+  scrollbar-gutter: stable;
+
+  /* Chrome/Edge/Safari: custom 6px pill thumb (scrollbar-color would override these) */
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+    margin-block: 14px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--sidebar-scroll-thumb);
+    border-radius: 9999px;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: var(--sidebar-scroll-thumb-hover);
+  }
+
+  /* Firefox */
+  @supports not selector(::-webkit-scrollbar) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--sidebar-scroll-thumb) transparent;
+  }
+}
+
+@utility bg-search-header {
+  background-image: var(--gradient-search-header);
+}
+
+@utility bg-search-glow {
+  background-image: var(--gradient-search-glow);
+}
+
+@utility bg-hero-fade {
+  background-image: var(--gradient-hero-fade);
+}
+
+@keyframes bar-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@utility animate-bar-grow {
+  transform-origin: bottom;
+  animation: bar-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@utility animate-fade-up {
+  animation: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Global type/UI scale: every size is rem-based, so this one value shrinks the whole interface evenly. */
+@layer base {
+  html {
+    font-size: 93.75%;
+  }
+  @media (min-width: 64rem) {
+    html {
+      font-size: 87.5%;
+    }
+  }
+}
+
+/* CV Builder: print only the A4 CV pages at true size. */
+@media print {
+  @page { size: A4; margin: 0; }
+  body * { visibility: hidden; }
+  #cv-print, #cv-print * { visibility: visible; }
+  #cv-print { position: absolute; inset: 0 auto auto 0; width: 210mm; }
+  #cv-print .cv-scale { transform: none !important; width: 210mm !important; height: auto !important; }
+  #cv-print .cv-inner { transform: none !important; }
+  #cv-print .cv-scale { overflow: visible !important; }
+  #cv-print .cv-page { box-shadow: none !important; break-after: page; }
+}
+
+/* CV Builder: dotted desk behind A4 pages. */
+@utility bg-cv-desk {
+  background-color: var(--color-muted);
+  background-image: radial-gradient(color-mix(in oklab, var(--color-foreground) 10%, transparent) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
