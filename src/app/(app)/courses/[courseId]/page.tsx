@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CourseDetail } from "@/views/courses.courseId";
-import { courseById } from "@/lib/student-demo";
+import { courseById, courses } from "@/lib/student-demo";
 
 type Props = { params: Promise<{ courseId: string }> };
+
+// Only the prototype courses in student-demo are emitted by the static export.
+export function generateStaticParams() {
+  return courses.map(({ id }) => ({ courseId: id }));
+}
+
+// Unknown course IDs have no generated HTML in a static deployment.
+export const dynamicParams = false;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { courseId } = await params;

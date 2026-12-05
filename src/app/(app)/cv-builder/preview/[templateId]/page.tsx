@@ -5,6 +5,14 @@ import { cvTemplates } from "@/lib/cv";
 
 type Props = { params: Promise<{ templateId: string }> };
 
+// Emit previews for the template records defined by the prototype data.
+export function generateStaticParams() {
+  return cvTemplates.map(({ id }) => ({ templateId: id }));
+}
+
+// Template IDs not present in the generated export are not valid static routes.
+export const dynamicParams = false;
+
 export const metadata: Metadata = {
   title: "Template preview — Beacon CV Builder",
   description: "Full-size A4 preview of a CV template.",
