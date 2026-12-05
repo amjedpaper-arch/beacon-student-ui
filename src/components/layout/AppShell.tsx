@@ -10,14 +10,20 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SearchDialog } from "@/components/search/SearchDialog";
 import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
-import { SIDEBAR_COOKIE, writeCookie } from "@/lib/i18n-cookie";
 import { preloadSearchArt } from "@/components/search/SearchDialog";
 
-export function AppShell({ children, initialCollapsed = false }: { children: ReactNode; initialCollapsed?: boolean }) {
+const SIDEBAR_STORAGE_KEY = "beacon.sidebar-collapsed";
+
+export function AppShell({ children }: { children: ReactNode }) {
   const { t, dir } = useI18n();
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [collapsed, setCollapsed] = useState(initialCollapsed);
+  const [collapsed, setCollapsed] = useState(false);
+
+  // Restore the sidebar preference in the browser; the static HTML remains deterministic.
+  useEffect(() => {
+    setCollapsed(window.localStorage.getItem(SIDEBAR_STORAGE_KEY) === "1");
+  }, []);
 
   // Warm the search dialog artwork while the browser is idle so the empty state never pops in late.
   useEffect(() => {
@@ -32,8 +38,9 @@ export function AppShell({ children, initialCollapsed = false }: { children: Rea
 
   const toggleCollapsed = useCallback(() => {
     setCollapsed((c) => {
-      writeCookie(SIDEBAR_COOKIE, c ? "0" : "1");
-      return !c;
+      const next = !c;
+      window.localStorage.setItem(SIDEBAR_STORAGE_KEY, next ? "1" : "0");
+      return next;
     });
   }, []);
 
@@ -89,3 +96,4 @@ export function AppShell({ children, initialCollapsed = false }: { children: Rea
     </div>
   );
 }
+

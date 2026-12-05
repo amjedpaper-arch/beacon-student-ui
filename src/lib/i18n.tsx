@@ -3,7 +3,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { DirectionProvider } from "@radix-ui/react-direction";
 import { ar, en, type MessageKey } from "./i18n-dict";
-import { LOCALE_COOKIE, writeCookie } from "./i18n-cookie";
 
 export type Locale = "en" | "ar";
 export type Localized = { en: string; ar: string };
@@ -32,10 +31,15 @@ type I18nValue = {
 const I18nContext = createContext<I18nValue | null>(null);
 
 export function I18nProvider({ children, initialLocale = "en" }: { children: ReactNode; initialLocale?: Locale }) {
-  // The server reads the locale cookie, so the very first paint already has the right language and direction.
+  // Static HTML always starts in English; restore the visitor's choice on the client after hydration.
   const [locale, setLocaleState] = useState<Locale>(initialLocale);
 
   const dir = locale === "ar" ? "rtl" : "ltr";
+
+  useEffect(() => {
+    const savedLocale = window.localStorage.getItem(STORAGE_KEY);
+    if (savedLocale === "en" || savedLocale === "ar") setLocaleState(savedLocale);
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -45,7 +49,6 @@ export function I18nProvider({ children, initialLocale = "en" }: { children: Rea
   const setLocale = useCallback((l: Locale) => {
     setLocaleState(l);
     window.localStorage.setItem(STORAGE_KEY, l);
-    writeCookie(LOCALE_COOKIE, l);
   }, []);
 
   const value = useMemo<I18nValue>(
@@ -78,3 +81,4 @@ export function useI18n(): I18nValue {
   if (!ctx) throw new Error("useI18n must be used inside I18nProvider");
   return ctx;
 }
+
